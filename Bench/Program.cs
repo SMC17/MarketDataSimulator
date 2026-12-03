@@ -15,6 +15,9 @@ using System.Text.Json.Serialization;
 if (args.Length > 0 && args[0] == "strategies")
     Environment.Exit(StrategyBenchmark.Run(args.Skip(1).ToArray()));
 
+if (args.Length > 0 && args[0] == "compete")
+    Environment.Exit(CompetitionBenchmark.Run(args.Skip(1).ToArray()));
+
 if (args.Length > 0 && args[0] == "books")
     Environment.Exit(BookBenchmark.Run(args.Skip(1).ToArray()));
 
