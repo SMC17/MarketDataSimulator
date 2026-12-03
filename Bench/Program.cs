@@ -12,6 +12,9 @@ using System.Text.Json.Serialization;
 // of the order book implementations themselves.
 // Environment.Exit rather than return: the dissemination suite ends with lingering stream
 // readers, and both suites exit the same way so the harness has one shutdown path.
+if (args.Length > 0 && args[0] == "strategies")
+    Environment.Exit(StrategyBenchmark.Run(args.Skip(1).ToArray()));
+
 if (args.Length > 0 && args[0] == "books")
     Environment.Exit(BookBenchmark.Run(args.Skip(1).ToArray()));
 
