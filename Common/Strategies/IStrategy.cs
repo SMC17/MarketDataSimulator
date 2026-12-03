@@ -4,8 +4,12 @@ using MarketData.Common.Matching;
 
 namespace MarketData.Common.Strategies
 {
-    /// <summary>One order a strategy wants resting on the book after a tick.</summary>
-    public readonly record struct Quote(Side Side, int Price, uint Quantity);
+    /// <summary>
+    /// One order a strategy wants on the book after a tick. Resting quotes use the default
+    /// GoodTilCancel; a taking strategy passes ImmediateOrCancel with a limit through the book.
+    /// </summary>
+    public readonly record struct Quote(Side Side, int Price, uint Quantity,
+        TimeInForce Tif = TimeInForce.GoodTilCancel);
 
     /// <summary>
     /// A trading strategy that acts once per tick against the real matching engine.
