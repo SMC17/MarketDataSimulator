@@ -55,6 +55,13 @@ namespace MarketData.Common.Strategies
 
         public IReadOnlyList<FillRecord> Fills => _fills;
 
+        /// <summary>
+        /// Optional sink that sees every engine event with its tick, flow and strategy events
+        /// alike. The competition sandbox uses it for the deterministic JSONL log; strategies
+        /// never see it.
+        /// </summary>
+        public IEventSink Sink { get; set; }
+
         public void Register(IStrategy strategy)
         {
             _strategies.Add(strategy);
@@ -106,7 +113,7 @@ namespace MarketData.Common.Strategies
 
                         var id = _nextId++;
                         var result = _book.Submit(id, quote.Side, OrderType.Limit,
-                            TimeInForce.GoodTilCancel, quote.Price, quote.Quantity, _events);
+                            quote.Tif, quote.Price, quote.Quantity, _events);
 
                         if (result.Rejected)
                             continue;
@@ -137,6 +144,8 @@ namespace MarketData.Common.Strategies
         {
             foreach (var e in _events)
             {
+                Sink?.Record(_tick, e);
+
                 if (e.Type != MarketEventType.Traded)
                     continue;
 
