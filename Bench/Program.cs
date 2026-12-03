@@ -18,6 +18,9 @@ if (args.Length > 0 && args[0] == "strategies")
 if (args.Length > 0 && args[0] == "compete")
     Environment.Exit(CompetitionBenchmark.Run(args.Skip(1).ToArray()));
 
+if (args.Length > 0 && args[0] == "infer")
+    Environment.Exit(InferenceBenchmark.Run(args.Skip(1).ToArray()));
+
 if (args.Length > 0 && args[0] == "books")
     Environment.Exit(BookBenchmark.Run(args.Skip(1).ToArray()));
 
