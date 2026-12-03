@@ -38,7 +38,6 @@ namespace MarketData.Common.Strategies
         private readonly double _kappa;
         private readonly uint _quoteSize;
         private readonly long _inventoryLimit;
-        private readonly double _minHalfSpread;
 
         private readonly Queue<double> _midChanges;
         private readonly int _volWindow;
@@ -62,7 +61,7 @@ namespace MarketData.Common.Strategies
             _kappa = kappa;
             _quoteSize = quoteSize;
             _inventoryLimit = inventoryLimit;
-            _minHalfSpread = minHalfSpread;
+            MinHalfSpread = minHalfSpread;
             _volWindow = volWindow;
             _midChanges = new Queue<double>(volWindow);
         }
@@ -73,6 +72,12 @@ namespace MarketData.Common.Strategies
         /// <summary>Per-tick variance of the mid over the rolling window.</summary>
         public double Sigma2 { get; private set; }
 
+        /// <summary>
+        /// Floor on the half-spread. Mutable so an outer policy (like the counterparty-aware
+        /// wrapper) can widen the quotes when the tape looks informed without rebuilding the bot.
+        /// </summary>
+        public double MinHalfSpread { get; set; }
+
         public IReadOnlyList<Quote> OnTick(IReadOnlyList<MarketEvent> events, LimitOrderBook book,
             StrategyState state)
         {
@@ -80,7 +85,7 @@ namespace MarketData.Common.Strategies
 
             var sigma2 = Sigma2;
             var reservation = Mid - state.Position * _gamma * sigma2;
-            var halfSpread = Math.Max(_minHalfSpread,
+            var halfSpread = Math.Max(MinHalfSpread,
                 _gamma * sigma2 / 2.0 + Math.Log(1.0 + _gamma / _kappa) / _gamma);
 
             var bid = (int)Math.Floor(reservation - halfSpread);
