@@ -17,8 +17,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SERVER_DLL = ROOT / "Server/bin/Release/net8.0/Server.dll"
-BENCH_DLL = ROOT / "Bench/bin/Release/net8.0/Bench.dll"
+SERVER_DLL = ROOT / "Server/bin/Release/net10.0/Server.dll"
+BENCH_DLL = ROOT / "Bench/bin/Release/net10.0/Bench.dll"
 RESULTS = ROOT / "bench/results"
 CONFIGS = ROOT / "bench/configs"
 
