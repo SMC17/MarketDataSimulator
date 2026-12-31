@@ -13,6 +13,7 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -220,6 +221,9 @@ def main():
 
     (RESULTS / f"{args.tag}-summary.json").write_text(json.dumps(results, indent=2))
     print(f"\nWrote {RESULTS / f'{args.tag}-summary.json'}")
+    failed = sum(1 for r in results if "Error" in r)
+    if failed:
+        sys.exit(f"{failed} of {len(results)} cases failed; see the summary file")
 
 
 if __name__ == "__main__":
