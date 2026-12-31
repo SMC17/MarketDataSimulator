@@ -277,6 +277,9 @@ def main():
     summary_path = Path(args.summary) if args.summary else RESULTS / f"{args.tag}-summary.json"
     summary_path.write_text(json.dumps(results, indent=2))
     print(f"\nWrote {summary_path}")
+    failed = sum(1 for r in results if "Error" in r)
+    if failed:
+        sys.exit(f"{failed} of {len(results)} cases failed; see the summary file")
 
 
 if __name__ == "__main__":
